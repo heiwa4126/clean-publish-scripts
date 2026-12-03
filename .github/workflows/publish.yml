@@ -46,6 +46,6 @@ jobs:
       # この環境変数は削除すること
     steps:
       - name: Build and Publish
-        uses: heiwa4126/reusable-workflows/build-pnpm-package-and-publish@5c03a4bd4faea114238e7fe14222f8b2d23fb4ae # v0.0.16
+        uses: heiwa4126/reusable-workflows/build-pnpm-package-and-publish@39fef53bc47265e5c301eed5c2d45397b1825a00 # v0.0.17
         with:
           checkout: true
