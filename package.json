@@ -69,12 +69,12 @@
 		"g": "run-s osv-scan format:all prepublishOnly"
 	},
 	"devDependencies": {
-		"@types/node": "^26.0.0",
-		"npm-run-all2": "^9.0.1",
+		"@types/node": "^26.6.11",
+		"npm-run-all2": "^9.1.0",
 		"oxfmt": "^0.70.0",
-		"oxlint": "^1.61.0",
+		"oxlint": "^1.96.0",
 		"tsdown": "0.23.0",
-		"tsx": "^4.21.0",
+		"tsx": "^4.23.15",
 		"typescript": "^7.0.2"
 	},
 	"engines": {
