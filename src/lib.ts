@@ -41,7 +41,7 @@ export function cleanPackage(namespace?: string) {
 				"dependencies",
 				"devDependencies",
 				"peerDependencies",
-				"optionalDependencies",
+				"optionalDependencies"
 			] as const;
 
 			for (const section of depSections) {
@@ -58,7 +58,7 @@ export function cleanPackage(namespace?: string) {
 		fs.writeFileSync(PACKAGE_FILE, `${JSON.stringify(pkg, null, "\t")}\n`);
 	} catch (error) {
 		throw new Error(
-			`Failed to clean package.json: ${error instanceof Error ? error.message : String(error)}`,
+			`Failed to clean package.json: ${error instanceof Error ? error.message : String(error)}`
 		);
 	}
 }
@@ -88,7 +88,7 @@ export function restorePackage() {
 		fs.renameSync(BACKUP_FILE, PACKAGE_FILE);
 	} catch (error) {
 		throw new Error(
-			`Failed to restore package.json: ${error instanceof Error ? error.message : String(error)}`,
+			`Failed to restore package.json: ${error instanceof Error ? error.message : String(error)}`
 		);
 	}
 }

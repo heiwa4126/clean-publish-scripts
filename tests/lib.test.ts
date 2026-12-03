@@ -11,7 +11,7 @@ describe("lib", () => {
 		scripts: { build: "echo build" },
 		workspaces: ["."],
 		private: true,
-		dependencies: { lodash: "^4.0.0" },
+		dependencies: { lodash: "^4.0.0" }
 	};
 
 	beforeEach(() => {
@@ -57,20 +57,20 @@ describe("lib", () => {
 				"@myorg/package-a": "^1.0.0",
 				"@myorg/package-b": "^2.0.0",
 				lodash: "^4.0.0",
-				"@otherorg/package-c": "^3.0.0",
+				"@otherorg/package-c": "^3.0.0"
 			},
 			devDependencies: {
 				"@myorg/dev-tool": "^1.0.0",
-				vitest: "^1.0.0",
+				vitest: "^1.0.0"
 			},
 			peerDependencies: {
 				"@myorg/peer-dep": "^1.0.0",
-				react: "^18.0.0",
+				react: "^18.0.0"
 			},
 			optionalDependencies: {
 				"@myorg/optional": "^1.0.0",
-				fsevents: "^2.0.0",
-			},
+				fsevents: "^2.0.0"
+			}
 		};
 
 		fs.writeFileSync("package.json", JSON.stringify(testPkgWithNamespace, null, "\t"));
@@ -82,16 +82,16 @@ describe("lib", () => {
 		// @myorg/* dependencies should be removed
 		assert.deepStrictEqual(cleaned.dependencies, {
 			lodash: "^4.0.0",
-			"@otherorg/package-c": "^3.0.0",
+			"@otherorg/package-c": "^3.0.0"
 		});
 		assert.deepStrictEqual(cleaned.devDependencies, {
-			vitest: "^1.0.0",
+			vitest: "^1.0.0"
 		});
 		assert.deepStrictEqual(cleaned.peerDependencies, {
-			react: "^18.0.0",
+			react: "^18.0.0"
 		});
 		assert.deepStrictEqual(cleaned.optionalDependencies, {
-			fsevents: "^2.0.0",
+			fsevents: "^2.0.0"
 		});
 
 		// scripts should also be removed
@@ -104,8 +104,8 @@ describe("lib", () => {
 			version: "1.0.0",
 			dependencies: {
 				"@myorg/package-a": "^1.0.0",
-				lodash: "^4.0.0",
-			},
+				lodash: "^4.0.0"
+			}
 		};
 
 		fs.writeFileSync("package.json", JSON.stringify(testPkgWithNamespace, null, "\t"));
@@ -125,8 +125,8 @@ describe("lib", () => {
 			scripts: { build: "echo build" },
 			dependencies: {
 				"@myorg/package-a": "^1.0.0",
-				lodash: "^4.0.0",
-			},
+				lodash: "^4.0.0"
+			}
 		};
 
 		fs.writeFileSync("package.json", JSON.stringify(testPkgWithNamespace, null, "\t"));
@@ -138,7 +138,7 @@ describe("lib", () => {
 		// @myorg/* dependencies should NOT be removed
 		assert.deepStrictEqual(cleaned.dependencies, {
 			"@myorg/package-a": "^1.0.0",
-			lodash: "^4.0.0",
+			lodash: "^4.0.0"
 		});
 		// Only scripts should be removed
 		assert.strictEqual(cleaned.scripts, undefined);

@@ -32,7 +32,7 @@ Options:
 Examples:
   clean-publish-scripts -c                    # Clean package.json (for prepack)
   clean-publish-scripts -c --namespace myorg  # Clean and remove @myorg/* dependencies
-  clean-publish-scripts -r                    # Restore package.json (for postpack)`,
+  clean-publish-scripts -r                    # Restore package.json (for postpack)`
 	);
 }
 
@@ -62,7 +62,7 @@ function main(): void {
 		namespace = args[namespaceIndex + 1];
 		if (namespace?.includes("@")) {
 			console.error(
-				"Error: namespace should not include '@' symbol. Use 'myorg' instead of '@myorg'.",
+				"Error: namespace should not include '@' symbol. Use 'myorg' instead of '@myorg'."
 			);
 			process.exit(1);
 		}

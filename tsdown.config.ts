@@ -15,7 +15,7 @@ export default defineConfig([
 		clean: true,
 		dts: true,
 		minify: true,
-		outExtensions: fixCjsExtension,
+		outExtensions: fixCjsExtension
 	},
 	{
 		entry: ["src/cli.ts"],
@@ -26,6 +26,6 @@ export default defineConfig([
 		clean: false,
 		dts: false,
 		minify: true,
-		outExtensions: fixCjsExtension,
-	},
+		outExtensions: fixCjsExtension
+	}
 ]);
